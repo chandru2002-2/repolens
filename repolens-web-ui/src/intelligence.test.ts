@@ -20,6 +20,7 @@ const base: AnalysisResponse = {
     symbolCount: 0,
     importCount: 0,
     relationshipCount: 0,
+    endpointCount: 0,
   },
   results: [],
   graph: { id: "g1", nodes: [], edges: [] },

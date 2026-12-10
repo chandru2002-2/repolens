@@ -6,6 +6,10 @@ import io.repolens.core.model.GraphView;
 import io.repolens.core.model.Repository;
 import io.repolens.core.model.RepositoryModel;
 import io.repolens.core.model.SourceFile;
+import io.repolens.core.model.Endpoint;
+import io.repolens.core.model.Evidence;
+import io.repolens.core.model.InferenceMethod;
+import io.repolens.core.model.SourceLocation;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -32,6 +36,7 @@ class AnalysisResponseMapperTest {
         AnalysisResponseDto dto = AnalysisResponseMapper.from(model, List.of(result), graph);
         assertEquals(AnalysisResponseDto.SCHEMA_VERSION, dto.schemaVersion());
         assertEquals(1, dto.modelStats().fileCount());
+        assertEquals(0, dto.modelStats().endpointCount());
         assertTrue(dto.documentation().isEmpty());
         assertTrue(dto.symbols().isEmpty());
         assertEquals(null, dto.metadata());
@@ -53,4 +58,35 @@ class AnalysisResponseMapperTest {
         assertTrue(dto.tests().isEmpty());
         assertTrue(dto.traces().isEmpty());
     }
+    @Test
+void mapsEndpointCountIntoModelStats() {
+    RepositoryModel model = RepositoryModel.builder(Repository.local("r1", "demo", "/tmp/demo"))
+            .addFile(new SourceFile("a.java", "java", "h", 10))
+            .addEndpoint(new Endpoint(
+                    "e1",
+                    "GET",
+                    "/users",
+                    Optional.empty(),
+                    Optional.empty(),
+                    SourceLocation.ofFile("a.java"),
+                    Evidence.of(InferenceMethod.ANNOTATION)
+            ))
+            .addEndpoint(new Endpoint(
+                    "e2",
+                    "POST",
+                    "/users",
+                    Optional.empty(),
+                    Optional.empty(),
+                    SourceLocation.ofFile("a.java"),
+                    Evidence.of(InferenceMethod.ANNOTATION)
+            ))
+            .build();
+
+    GraphView graph = new GraphView("g1", List.of(), List.of());
+
+    AnalysisResponseDto dto = AnalysisResponseMapper.from(model, List.of(), graph);
+
+    assertEquals(2, dto.modelStats().endpointCount());
+    assertEquals(2, dto.endpoints().size());
+}
 }

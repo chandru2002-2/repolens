@@ -17,6 +17,7 @@ const sample: AnalysisResponse = {
     symbolCount: 2,
     importCount: 0,
     relationshipCount: 1,
+    endpointCount: 0,
   },
   results: [
     {
