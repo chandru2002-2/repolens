@@ -1153,6 +1153,9 @@ export default function App() {
             <span>
               Imports: <strong>{result.modelStats.importCount}</strong>
             </span>
+             <span>
+              Endpoints: <strong>{result.modelStats.endpointCount}</strong>
+            </span>
             <span className="sep">|</span>
             <span>
               View: <strong>{intelTab ?? view}</strong>

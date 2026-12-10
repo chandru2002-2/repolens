@@ -53,6 +53,7 @@ function analysis(name: string, source: string): AnalysisResponse {
       symbolCount: 2,
       importCount: 0,
       relationshipCount: 0,
+      endpointCount: 0,
     },
     results: [],
     graph: { id: "g", nodes: [], edges: [] },
@@ -243,6 +244,7 @@ describe("landing analysis", () => {
     expect(await screen.findByText("Hello-World")).toBeTruthy();
     expect(screen.getByText(/Files:/)).toBeTruthy();
     expect(screen.getByText("4")).toBeTruthy();
+    expect(screen.getByText(/Endpoints:/).textContent).toContain("0");
   });
 
   it("shows the FAILED job reason and can retry or change repository", async () => {
