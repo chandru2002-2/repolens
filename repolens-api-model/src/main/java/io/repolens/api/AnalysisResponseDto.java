@@ -103,7 +103,8 @@ public record AnalysisResponseDto(
             int moduleCount,
             int symbolCount,
             int importCount,
-            int relationshipCount
+            int relationshipCount,
+            int endpointCount
     ) {
     }
 

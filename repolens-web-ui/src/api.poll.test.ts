@@ -4,7 +4,7 @@ import { AnalysisFailedError, POLL_INTERVAL_MS, waitForResult } from "./api";
 const resultBody = {
   schemaVersion: "1",
   repository: { id: "repo", name: "demo", origin: "remote", source: "https://github.com/octocat/Hello-World" },
-  modelStats: { fileCount: 1, moduleCount: 1, symbolCount: 1, importCount: 0 },
+  modelStats: { fileCount: 1, moduleCount: 1, symbolCount: 1, importCount: 0, endpointCount: 0 },
   results: [],
   graph: { id: "g", nodes: [], edges: [] },
 };

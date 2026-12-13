@@ -79,7 +79,8 @@ public final class AnalysisResponseMapper {
                         model.modules().size(),
                         model.symbolCount(),
                         model.imports().size(),
-                        model.relationships().size()
+                        model.relationships().size(),
+                        model.endpoints().size()
                 ),
                 results.stream().map(AnalysisResponseMapper::mapResult).toList(),
                 mapGraph(graph),

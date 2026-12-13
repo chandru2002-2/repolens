@@ -157,7 +157,7 @@ class IntelligenceApiMappingTest {
         AnalysisResponseDto dto = AnalysisResponseDto.of(
                 AnalysisResponseDto.SCHEMA_VERSION,
                 new AnalysisResponseDto.RepositoryDto("r1", "demo", "LOCAL", "/tmp/demo"),
-                new AnalysisResponseDto.ModelStatsDto(1, 0, 0, 0, 0),
+                new AnalysisResponseDto.ModelStatsDto(1, 0, 0, 0, 0, 0),
                 List.of(new AnalysisResponseDto.AnalysisResultDto("noop", "ok", List.of(), List.of())),
                 new AnalysisResponseDto.GraphViewDto("g1", List.of(), List.of())
         );
@@ -174,6 +174,7 @@ class IntelligenceApiMappingTest {
         AnalysisResponseDto restored = jackson.readValue(legacyJson, AnalysisResponseDto.class);
         assertEquals("v1", restored.schemaVersion());
         assertEquals("r1", restored.repository().id());
+        assertEquals(0, restored.modelStats().endpointCount());
         assertTrue(restored.endpoints().isEmpty());
         assertTrue(restored.tests().isEmpty());
         assertTrue(restored.traces().isEmpty());

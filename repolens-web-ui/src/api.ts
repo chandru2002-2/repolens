@@ -92,6 +92,7 @@ export type AnalysisResponse = {
     symbolCount: number;
     importCount: number;
     relationshipCount: number;
+    endpointCount: number;
   };
   results: Array<{
     analyzerId: string;
